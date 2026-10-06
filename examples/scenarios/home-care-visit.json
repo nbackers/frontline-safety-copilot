@@ -1,0 +1,26 @@
+{
+  "name": "Community care: home visit with a hazard no procedure covers",
+  "industry": "Health and community care",
+  "workerText": "arriving for a home visit, photo of the front entrance",
+  "task": "Home care visit, client residence",
+  "modelReading": {
+    "hazards": [
+      { "description": "Wet tiles at the front entrance", "type": "slip or trip",
+        "relevanceToTask": "Entering the property", "confidence": 0.85, "severity": "low" },
+      { "description": "Large unrestrained dog behind the screen door", "type": "biological",
+        "relevanceToTask": "Animal may be released when the door opens", "confidence": 0.7, "severity": "medium" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Conditions inside the property"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Wet tiles at the front entrance", "procedureId": "SWP-SLIP-06",
+        "controlsBeforeStarting": ["Step around the wet area"], "requiresPermit": false, "requiresIsolation": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expectedBranch": "escalate",
+  "expectedIssue": "neither matched nor reported"
+}

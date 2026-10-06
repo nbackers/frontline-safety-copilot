@@ -1,0 +1,34 @@
+name: Bug report
+description: A prompt, guard or behaviour does not do what the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real incident data, photographs of real sites or people, or personal information.**
+        If a guard let something unsafe through, say so plainly. That is the most important kind of report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what occurred instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "Emergency check (detectEmergency)"
+        - "Hazard reading validation"
+        - "Procedure matching / allow-list"
+        - "Workflow branching"
+        - "Prompts"
+        - "Agent behaviours"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input that reproduces it
+      render: text

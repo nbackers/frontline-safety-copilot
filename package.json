@@ -1,0 +1,14 @@
+{
+  "name": "frontline-safety-copilot",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Reference prompts and deterministic safety guards for photo-based hazard identification and job safety analysis.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

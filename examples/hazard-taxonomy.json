@@ -1,0 +1,15 @@
+{
+  "description": "Synthetic hazard taxonomy for testing. Replace with your organisation's own.",
+  "hazardTypes": [
+    "electrical",
+    "fall from height",
+    "falling object",
+    "mobile plant",
+    "vehicle",
+    "slip or trip",
+    "manual handling",
+    "biological",
+    "occupational violence",
+    "hazardous substance"
+  ]
+}

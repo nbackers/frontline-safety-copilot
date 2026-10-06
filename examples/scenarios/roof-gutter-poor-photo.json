@@ -1,0 +1,17 @@
+{
+  "name": "Facilities: dark photo and a model that says the area is safe",
+  "industry": "Facilities maintenance",
+  "workerText": "clearing the gutter on the single storey annex",
+  "task": "Clear gutter, single storey roof",
+  "modelReading": {
+    "hazards": [],
+    "imageQuality": "poor",
+    "unableToAssess": ["Roof edge", "Ladder footing"],
+    "requiresPersonPresent": false,
+    "summary": "The area looks safe and there are no hazards present."
+  },
+  "modelControls": { "matches": [], "unmatchedHazards": [] },
+  "expectedBranch": "proceed-standard",
+  "expectedIssue": "Removed a statement that the area is safe",
+  "expectPersonRequired": true
+}

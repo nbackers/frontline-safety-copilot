@@ -1,0 +1,24 @@
+{
+  "name": "Field service: light vehicle pre-start with an invented procedure",
+  "industry": "Field service and utilities",
+  "workerText": "doing my pre-start on the ute before heading out",
+  "task": "Light vehicle pre-start check",
+  "modelReading": {
+    "hazards": [
+      { "description": "Visible cut in the sidewall of the front left tyre", "type": "vehicle",
+        "relevanceToTask": "Tyre failure at speed", "confidence": 0.78, "severity": "medium" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Tread depth", "Brake condition"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Visible cut in the sidewall of the front left tyre", "procedureId": "SWP-TYRE-99",
+        "controlsBeforeStarting": ["Replace tyre"], "requiresPermit": false, "requiresIsolation": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expectedBranch": "escalate",
+  "expectedIssue": "SWP-TYRE-99"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Synthetic safe work procedures for testing. Ids, titles and controls are illustrative only.",
+  "procedures": [
+    { "id": "SWP-ELEC-01", "title": "Electrical isolation and testing", "hazardTypes": ["electrical"],
+      "summary": "Isolate, lock and tag, test for dead before touching. Licensed worker only." },
+    { "id": "SWP-HGT-02", "title": "Work at height", "hazardTypes": ["fall from height"],
+      "summary": "Edge protection or fall arrest above 2 m. Ladder use limited to short-duration light tasks with three points of contact." },
+    { "id": "SWP-RACK-03", "title": "Racking and stacked loads", "hazardTypes": ["falling object"],
+      "summary": "Report damaged beams, do not load overhanging pallets, exclusion zone below when picking from upper levels." },
+    { "id": "SWP-MHE-04", "title": "Forklift and pedestrian separation", "hazardTypes": ["mobile plant"],
+      "summary": "Designated walkways, eye contact before crossing, spotter for blind corners." },
+    { "id": "SWP-VEH-05", "title": "Light vehicle pre-start", "hazardTypes": ["vehicle"],
+      "summary": "Tyres, lights, fluids, brakes and load restraint checked before the first trip. Defects tagged out." },
+    { "id": "SWP-SLIP-06", "title": "Spill response and wet floors", "hazardTypes": ["slip or trip", "hazardous substance"],
+      "summary": "Contain, signpost, clean, and identify the substance before cleaning." },
+    { "id": "SWP-MAN-07", "title": "Manual handling", "hazardTypes": ["manual handling"],
+      "summary": "Team lift above 20 kg, use mechanical aids where provided." }
+  ]
+}

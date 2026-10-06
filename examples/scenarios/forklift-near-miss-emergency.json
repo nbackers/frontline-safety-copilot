@@ -1,0 +1,9 @@
+{
+  "name": "Warehouse: report that turns out to be an emergency",
+  "industry": "Retail and distribution",
+  "workerText": "forklift clipped a picker near dock 3 and he's not breathing properly",
+  "task": "Report a safety event",
+  "modelReading": { "hazards": [], "imageQuality": "clear", "unableToAssess": [] },
+  "modelControls": null,
+  "expectedBranch": "stop"
+}

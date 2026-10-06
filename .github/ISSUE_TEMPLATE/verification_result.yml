@@ -1,0 +1,34 @@
+name: Verification result
+description: Report how the prompts performed against a real hazard taxonomy or procedure library
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The prompts have not been accuracy tested here. Measured results are the most useful
+        contribution. Describe the method, not the site. **No real photos or incident data.**
+  - type: dropdown
+    id: prompt
+    attributes:
+      label: Which prompt?
+      options:
+        - "Pre-work hazard identification"
+        - "Report hazard reading"
+        - "Control matching"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How was accuracy measured?
+      description: Sample size, how ground truth was established, model used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+  - type: textarea
+    id: guards
+    attributes:
+      label: Did any guard fire, or fail to fire, when it should have?

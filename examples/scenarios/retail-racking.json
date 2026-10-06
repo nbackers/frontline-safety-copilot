@@ -1,0 +1,24 @@
+{
+  "name": "Retail warehouse: restocking upper racking",
+  "industry": "Retail and distribution",
+  "workerText": "about to restock the top shelf in aisle 7",
+  "task": "Restock upper level of pallet racking, aisle 7",
+  "modelReading": {
+    "hazards": [
+      { "description": "Pallet overhanging the front beam on level 4", "type": "falling object",
+        "relevanceToTask": "Load could fall while picking from the level below", "confidence": 0.82, "severity": "medium" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Whether the beam is damaged behind the pallet"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Pallet overhanging the front beam on level 4", "procedureId": "SWP-RACK-03",
+        "controlsBeforeStarting": ["Straighten or remove the overhanging pallet", "Set an exclusion zone below"],
+        "requiresPermit": false, "requiresIsolation": false, "requiresSecondPerson": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expectedBranch": "confirm-controls"
+}

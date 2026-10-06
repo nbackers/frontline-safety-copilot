@@ -1,0 +1,24 @@
+{
+  "name": "Facilities: replacing a circuit breaker",
+  "industry": "Facilities maintenance",
+  "workerText": "replacing a tripped breaker in the level 2 switchboard",
+  "task": "Replace a circuit breaker in a distribution board",
+  "modelReading": {
+    "hazards": [
+      { "description": "Exposed busbars behind the open switchboard escutcheon", "type": "electrical",
+        "relevanceToTask": "Direct contact risk while removing the breaker", "confidence": 0.9, "severity": "high" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Whether the board is isolated upstream"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Exposed busbars behind the open switchboard escutcheon", "procedureId": "SWP-ELEC-01",
+        "controlsBeforeStarting": ["Isolate upstream", "Lock and tag", "Test for dead"],
+        "requiresPermit": false, "requiresIsolation": true, "requiresSecondPerson": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expectedBranch": "permit-first"
+}
