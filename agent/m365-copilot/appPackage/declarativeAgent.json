@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+  "version": "v1.5",
+  "name": "Safety Assistant",
+  "description": "Answers supervisors' questions about safety events at their sites from the Contoso safety event register and procedure library, and adds related toolbox-talk notes and meeting recaps the asker can already open. Every statement is cited. It never says an area is safe, never judges individuals and never merges reports.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "Meetings" },
+    { "name": "TeamsMessages" },
+    { "name": "OneDriveAndSharePoint" }
+  ],
+  "conversation_starters": [
+    {
+      "title": "This week at a site",
+      "text": "What happened at the Eastside depot this week, and which procedures were used?"
+    },
+    {
+      "title": "Needed a person",
+      "text": "Which events at my sites needed a permit or were escalated this week?"
+    },
+    {
+      "title": "Toolbox talk",
+      "text": "Was the bay 6 forklift near miss raised at a toolbox talk or in a meeting?"
+    },
+    {
+      "title": "One event",
+      "text": "Show me EVT-2026-0413 and the procedure that applies."
+    },
+    {
+      "title": "Procedure",
+      "text": "What does the racking procedure say must happen before work starts?"
+    }
+  ],
+  "actions": [
+    {
+      "id": "safetyRegisterApi",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "Answers come from the Contoso safety event register and Microsoft 365 content you can already open. They may be incomplete. This assistant never confirms an area is safe. In an emergency, call your local emergency number."
+  }
+}

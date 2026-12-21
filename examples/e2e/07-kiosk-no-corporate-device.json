@@ -1,0 +1,40 @@
+{
+  "name": "Shared kiosk report from a worker with no corporate device",
+  "kind": "report",
+  "channel": "kiosk",
+  "eventId": "EVT-2026-0417",
+  "now": "2026-12-16T06:48:00+11:00",
+  "submission": {
+    "qrSiteId": "SITE-NTH",
+    "eventType": "hazard",
+    "occurredOn": "2026-12-16T06:40:00+11:00",
+    "location": "Forklift charging bay",
+    "title": "Oil under the charger",
+    "description": "oil leak under the forklift charger, someone will slip on it",
+    "photoCount": 1
+  },
+  "modelReading": {
+    "hazards": [
+      { "description": "Dark liquid pooled on the floor beneath the charging station", "type": "slip or trip",
+        "relevanceToTask": "Walkway past the charging bay", "confidence": 0.83, "severity": "low" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["What the liquid is"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Dark liquid pooled on the floor beneath the charging station", "procedureId": "SWP-SLIP-06",
+        "controlsBeforeStarting": ["Contain and signpost", "Identify the substance before cleaning"],
+        "requiresPermit": false, "requiresIsolation": false, "requiresSecondPerson": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expected": {
+    "status": "recorded",
+    "branch": "confirm-controls",
+    "alertStatus": null,
+    "reporterType": "kiosk",
+    "descriptionVerbatim": true
+  }
+}

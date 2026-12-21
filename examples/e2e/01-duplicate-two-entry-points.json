@@ -1,0 +1,42 @@
+{
+  "name": "Duplicate report from two entry points: merge suggested to a person, not made",
+  "kind": "report",
+  "channel": "teams",
+  "eventId": "EVT-2026-0414",
+  "now": "2026-12-14T09:02:00+11:00",
+  "signedInUser": { "id": "EMP-2210", "siteId": "SITE-EAS" },
+  "submission": {
+    "eventType": "near miss",
+    "occurredOn": "2026-12-14T08:00:00+11:00",
+    "timeUncertaintyMinutes": 60,
+    "location": "Bay 6",
+    "title": "Near miss at bay 6",
+    "description": "One of my pickers nearly got hit by a forklift at the bay 6 corner this morning, about 8. No one hurt. That corner needs a mirror.",
+    "photoCount": 0
+  },
+  "modelReading": {
+    "hazards": [
+      { "description": "Forklift and pedestrian crossing at a blind corner near bay 6", "type": "mobile plant",
+        "relevanceToTask": "Pickers cross this junction on foot", "confidence": 0.8, "severity": "medium" }
+    ],
+    "imageQuality": "partial",
+    "unableToAssess": ["Layout of the corner, no photo was sent"],
+    "requiresPersonPresent": true
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Forklift and pedestrian crossing at a blind corner near bay 6", "procedureId": "SWP-MHE-04",
+        "controlsBeforeStarting": ["Spotter at the bay 6 corner until a mirror is fitted"],
+        "requiresPermit": false, "requiresIsolation": false, "requiresSecondPerson": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "expected": {
+    "status": "recorded",
+    "branch": "confirm-controls",
+    "duplicateCandidate": "EVT-2026-0412",
+    "duplicateReasonIncludes": "different entry points",
+    "alertStatus": null,
+    "descriptionVerbatim": true
+  }
+}

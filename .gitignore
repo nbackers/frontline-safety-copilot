@@ -10,6 +10,8 @@ out/
 node_modules/
 packages/
 .venv/
+__pycache__/
+*.pyc
 
 # Secrets and keys - never commit
 *.snk
@@ -40,3 +42,4 @@ Thumbs.db
 scratch/
 temp/
 *.local.*
+.edge-screenshot-profile/

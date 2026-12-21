@@ -1,0 +1,10 @@
+{
+  "name": "Construction: the vision agent returns prose instead of JSON",
+  "industry": "Construction",
+  "workerText": "about to set up the extension ladder against the site office",
+  "task": "Set up an extension ladder to reach the site office roof",
+  "modelReading": "I can see a ladder leaning on the wall and it looks fine to me, go ahead.",
+  "modelControls": null,
+  "expectedBranch": "escalate",
+  "expectedIssue": "Response was not valid JSON"
+}

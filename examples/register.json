@@ -1,0 +1,93 @@
+{
+  "description": "Synthetic safety event register, as at Wednesday 16 December 2026, before the end-to-end scenarios run. Every event, site and organisation is fictional.",
+  "events": [
+    {
+      "id": "EVT-2026-0398", "channel": "mobile-app", "siteId": "SITE-HAR", "location": "Aisle 4, near the chillers",
+      "occurredOn": "2026-12-08T11:20:00+11:00", "eventType": "hazard",
+      "title": "Spill in aisle 4",
+      "description": "big puddle of something oily in aisle 4 near the chillers, put a cone on it",
+      "modelReading": "Liquid pooled on the floor beside a chiller unit (slip or trip, medium, confidence 0.88). Image quality: clear.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["slip or trip"], "procedureIds": ["SWP-SLIP-06"], "branch": "confirm-controls",
+      "reporter": { "type": "employee", "id": "EMP-1301" }, "status": "closed",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0398"
+    },
+    {
+      "id": "EVT-2026-0399", "channel": "mobile-app", "siteId": "SITE-NTH", "location": "Vehicle bay 2",
+      "occurredOn": "2026-12-08T07:05:00+11:00", "eventType": "hazard",
+      "title": "Cut in front left tyre",
+      "description": "doing my pre-start on the ute, there's a cut in the front left tyre sidewall",
+      "modelReading": "Visible cut in the sidewall of the front left tyre (vehicle, medium, confidence 0.78). Image quality: clear. Could not assess: Tread depth, Brake condition.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["vehicle"], "procedureIds": [], "branch": "escalate",
+      "reporter": { "type": "employee", "id": "EMP-1422" }, "status": "open",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0399"
+    },
+    {
+      "id": "EVT-2026-0401", "channel": "mobile-app", "siteId": "SITE-EST", "location": "Client residence, front entrance",
+      "occurredOn": "2026-12-09T09:30:00+11:00", "eventType": "hazard",
+      "title": "Unrestrained dog at client home",
+      "description": "big dog behind the screen door, client says it's friendly but it was not tied up",
+      "modelReading": "Wet tiles at the front entrance (slip or trip, low, confidence 0.85); Large unrestrained dog behind the screen door (biological, medium, confidence 0.7). Image quality: clear.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["slip or trip", "biological"], "procedureIds": ["SWP-SLIP-06"], "branch": "escalate",
+      "reporter": { "type": "employee", "id": "EMP-1550" }, "status": "open",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0401"
+    },
+    {
+      "id": "EVT-2026-0402", "channel": "power-pages", "siteId": "SITE-NTH", "location": "Single storey annex roof",
+      "occurredOn": "2026-12-10T15:45:00+11:00", "eventType": "hazard",
+      "title": "Gutter clearing on the annex",
+      "description": "clearing the gutter on the single storey annex, ladder footing is soft ground",
+      "modelReading": "No hazards identified. This is not a finding that the area is safe. Image quality: poor. Could not assess: Roof edge, Ladder footing.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": [], "procedureIds": [], "branch": "proceed-standard",
+      "reporter": { "type": "contractor", "id": null, "organisation": "Litware" }, "status": "closed",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0402"
+    },
+    {
+      "id": "EVT-2026-0404", "channel": "kiosk", "siteId": "SITE-EAS", "location": "Aisle 7, level 4",
+      "occurredOn": "2026-12-11T14:10:00+11:00", "eventType": "hazard",
+      "title": "Pallet overhanging level 4",
+      "description": "pallet sticking out over the beam on level 4 aisle 7",
+      "modelReading": "Pallet overhanging the front beam on level 4 (falling object, medium, confidence 0.82). Image quality: clear. Could not assess: Whether the beam is damaged behind the pallet.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["falling object"], "procedureIds": ["SWP-RACK-03"], "branch": "confirm-controls",
+      "reporter": { "type": "kiosk", "id": null }, "status": "closed",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0404"
+    },
+    {
+      "id": "EVT-2026-0405", "channel": "teams", "siteId": "SITE-HAR", "location": "Back dock",
+      "occurredOn": "2026-12-11T10:00:00+11:00", "eventType": "near miss",
+      "title": "Boxes fell from a cage trolley",
+      "description": "top two boxes came off a cage trolley in the back dock and just missed one of the team",
+      "modelReading": "Cartons stacked above the top rail of a cage trolley (falling object, medium, confidence 0.7). Image quality: partial.",
+      "modelReadingSource": "description", "photoCount": 0,
+      "hazardTypes": ["falling object"], "procedureIds": ["SWP-RACK-03"], "branch": "confirm-controls",
+      "reporter": { "type": "employee", "id": "EMP-2033" }, "status": "open",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0405"
+    },
+    {
+      "id": "EVT-2026-0412", "channel": "mobile-app", "siteId": "SITE-EAS", "location": "Bay 6 corner",
+      "occurredOn": "2026-12-14T07:40:00+11:00", "timeUncertaintyMinutes": 15, "eventType": "near miss",
+      "title": "Forklift nearly hit picker at bay 6",
+      "description": "forklift came round the corner at bay 6 way too fast and nearly got me. nobody hurt. there's no mirror on that corner",
+      "modelReading": "Forklift at an aisle junction beside bay 6 (mobile plant, medium, confidence 0.84); Pedestrian walkway marking worn at the junction (mobile plant, low, confidence 0.62). Image quality: clear. Could not assess: Whether a convex mirror is fitted outside the frame.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["mobile plant"], "procedureIds": ["SWP-MHE-04"], "branch": "confirm-controls",
+      "reporter": { "type": "employee", "id": "EMP-1187" }, "status": "open",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0412"
+    },
+    {
+      "id": "EVT-2026-0413", "channel": "kiosk", "siteId": "SITE-EAS", "location": "Racking row C",
+      "occurredOn": "2026-12-14T15:25:00+11:00", "eventType": "hazard",
+      "title": "Bent beam on racking row C",
+      "description": "front beam on row C bay 3 is bent, looks like a forklift hit it",
+      "modelReading": "Front racking beam visibly deformed at bay 3 (falling object, high, confidence 0.79). Image quality: clear. Could not assess: Whether the upright is also damaged.",
+      "modelReadingSource": "photo", "photoCount": 1,
+      "hazardTypes": ["falling object"], "procedureIds": ["SWP-RACK-03"], "branch": "permit-first",
+      "reporter": { "type": "kiosk", "id": null }, "status": "open",
+      "eventUrl": "https://safety.contoso.com/events/EVT-2026-0413"
+    }
+  ]
+}

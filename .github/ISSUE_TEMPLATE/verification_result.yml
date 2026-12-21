@@ -1,20 +1,27 @@
 name: Verification result
-description: Report how the prompts performed against a real hazard taxonomy or procedure library
+description: Report how the prompts or agents performed against a real hazard taxonomy or procedure library, or a live deployment
 labels: [verification]
 body:
   - type: markdown
     attributes:
       value: |
-        The prompts have not been accuracy tested here. Measured results are the most useful
-        contribution. Describe the method, not the site. **No real photos or incident data.**
+        The prompts have not been accuracy tested here, and none of the agents, apps or flows have
+        been run live. Measured results are the most useful contribution. Describe the method, not
+        the site. **No real photos or incident data.**
   - type: dropdown
     id: prompt
     attributes:
-      label: Which prompt?
+      label: Which prompt or component?
       options:
         - "Pre-work hazard identification"
         - "Report hazard reading"
         - "Control matching"
+        - "Hazard Vision Analyst (Foundry)"
+        - "Procedure Matcher (Foundry, Azure AI Search)"
+        - "Safety Capture (Copilot Studio)"
+        - "Safety Assistant (Microsoft 365 Copilot)"
+        - "Flows, card or digest (Power Automate)"
+        - "Capture app or Power Pages portal"
     validations:
       required: true
   - type: textarea

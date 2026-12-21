@@ -1,0 +1,10 @@
+{
+  "name": "Weekly digest addressed to an external consultant",
+  "kind": "digest",
+  "weekStarting": "2026-12-07T00:00:00+11:00",
+  "recipients": ["safety.team@contoso.com", "consultant@fabrikam.com"],
+  "expected": {
+    "blocked": true,
+    "blockedRecipient": "consultant@fabrikam.com"
+  }
+}

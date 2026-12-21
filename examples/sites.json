@@ -1,0 +1,10 @@
+{
+  "description": "Synthetic Contoso sites. Manager addresses are fictional contoso.com placeholders.",
+  "sites": [
+    { "id": "SITE-EAS", "name": "Eastside depot", "siteType": "Distribution", "managerEmail": "eastside.manager@contoso.com" },
+    { "id": "SITE-HAR", "name": "Harbour Street store", "siteType": "Retail", "managerEmail": "harbourstreet.manager@contoso.com" },
+    { "id": "SITE-NTH", "name": "Northgate service centre", "siteType": "Field service", "managerEmail": "northgate.manager@contoso.com" },
+    { "id": "SITE-EST", "name": "Community care, east region", "siteType": "Health and community care", "managerEmail": "communitycare.east@contoso.com" }
+  ],
+  "digestRecipients": ["safety.team@contoso.com"]
+}

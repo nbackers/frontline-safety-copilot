@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Safety register API",
+  "namespace": "safetyregister",
+  "description_for_human": "Read Contoso safety events and safe work procedures for the sites you are responsible for.",
+  "description_for_model": "Reads the Contoso safety event register and procedure library on behalf of the signed-in user. Results are already trimmed to the user's sites. Use listSafetyEvents for events at a site or in a period, getSafetyEvent for one event by id, and getProcedure for one safe work procedure by id. Read only. Never send personal details, meeting content or message content to this API; send only site names, ids and dates.",
+  "functions": [
+    {
+      "name": "listSafetyEvents",
+      "description": "List safety events the signed-in user may see, optionally filtered by site name or id and a date range. Each event has separate reporterAccount and modelReading fields.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.events",
+          "properties": {
+            "title": "$.eventId",
+            "subtitle": "$.site",
+            "url": "$.eventUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "getSafetyEvent",
+      "description": "Get one safety event by its event id, for example EVT-2026-0413.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.eventId",
+            "subtitle": "$.branch",
+            "url": "$.eventUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "getProcedure",
+      "description": "Get one Contoso safe work procedure by its id, for example SWP-RACK-03, including whether it requires a permit, isolation or a second person.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.title",
+            "subtitle": "$.id"
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{OAUTH_REFERENCE_ID}}"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": ["listSafetyEvents", "getSafetyEvent", "getProcedure"]
+    }
+  ],
+  "legal_info_url": "https://github.com/nbackers/frontline-safety-copilot/blob/main/LICENSE",
+  "privacy_policy_url": "https://github.com/nbackers/frontline-safety-copilot/blob/main/SECURITY.md"
+}
