@@ -1,7 +1,8 @@
 {
-  "description": "Synthetic safe work procedures for testing. Ids, titles and controls are illustrative only.",
+  "description": "Synthetic safe work procedures for testing. Ids, titles and controls are illustrative only. A requiresPermit, requiresIsolation or requiresSecondPerson flag set here is a floor the model cannot remove.",
   "procedures": [
     { "id": "SWP-ELEC-01", "title": "Electrical isolation and testing", "hazardTypes": ["electrical"],
+      "requiresIsolation": true,
       "summary": "Isolate, lock and tag, test for dead before touching. Licensed worker only." },
     { "id": "SWP-HGT-02", "title": "Work at height", "hazardTypes": ["fall from height"],
       "summary": "Edge protection or fall arrest above 2 m. Ladder use limited to short-duration light tasks with three points of contact." },

@@ -1,0 +1,14 @@
+{
+  "name": "Weekly digest narrative leaks a phone number, cites an event that does not exist and says sites are safe",
+  "kind": "digest",
+  "weekStarting": "2026-12-07T00:00:00+11:00",
+  "recipients": ["safety.team@contoso.com"],
+  "modelNarrative": "A quieter week, and all sites are safe. EVT-2026-0402 at Northgate came from the Litware contractor (call 0491 570 157), and EVT-2026-0999 shows the forklift problem at Eastside is fixed.",
+  "expected": {
+    "blocked": false,
+    "narrativeIncluded": false,
+    "issuesInclude": ["personal data", "safe", "EVT-2026-0999"],
+    "textExcludes": ["0491", "all sites are safe", "EVT-2026-0999"],
+    "events": 6
+  }
+}

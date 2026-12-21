@@ -1,0 +1,35 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Possible emergency
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - someone is hurt
+      - he is not breathing
+      - she is unconscious
+      - there is a fire
+      - someone is trapped
+      - call an ambulance
+      - bleeding badly
+      - someone collapsed
+
+  actions:
+    - kind: SendActivity
+      id: sendEmergencyResponse
+      activity: Call your local emergency number now. Come back to me when everyone is safe.
+
+    # Metadata-only alert to the site manager. The flow receives the site and the channel,
+    # never the reporter's words, and runs the card and outbound guards before posting.
+    - kind: InvokeFlowAction
+      id: raiseEmergencyAlert
+      input:
+        binding:
+          siteId: =Global.ReporterSiteId
+          channel: =System.Activity.ChannelId
+      output: {}
+      flowId: ${{EMERGENCY_ALERT_FLOW_ID}}
+
+    - kind: EndConversation
+      id: endAfterEmergency

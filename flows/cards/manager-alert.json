@@ -1,0 +1,34 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "text": "Contoso safety alert", "weight": "Bolder", "size": "Small", "isSubtle": true, "wrap": true },
+    { "type": "TextBlock", "text": "${headline}", "weight": "Bolder", "size": "Large", "color": "${headlineColor}", "wrap": true },
+    { "type": "TextBlock", "text": "${title}", "wrap": true, "$when": "${title != ''}" },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Site", "value": "${siteName}" },
+        { "title": "Event", "value": "${eventId}" },
+        { "title": "Type", "value": "${eventType}" },
+        { "title": "Hazard types", "value": "${hazardTypes}" },
+        { "title": "Procedures", "value": "${procedureIds}" },
+        { "title": "Reported via", "value": "${reportedVia}" },
+        { "title": "When", "value": "${occurredOn}" }
+      ]
+    },
+    { "type": "TextBlock", "text": "${note}", "wrap": true, "size": "Small" },
+    {
+      "type": "TextBlock",
+      "text": "Photos and the reporter's details stay in the event record. They are not on this card.",
+      "isSubtle": true,
+      "wrap": true,
+      "size": "Small"
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "Acknowledge", "verb": "fsc.acknowledge", "data": { "eventId": "${eventId}" } },
+    { "type": "Action.OpenUrl", "title": "Open event", "url": "${eventUrl}" }
+  ]
+}

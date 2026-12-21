@@ -1,0 +1,186 @@
+openapi: 3.0.3
+info:
+  title: Contoso safety register API (sample)
+  version: 0.1.0
+  description: >-
+    Read-only API for the Safety Assistant in Microsoft 365 Copilot. Called on behalf of the
+    signed-in user (Microsoft Entra SSO). The API trims every result to the sites the user is
+    responsible for (see src/assistantApi.js). It never returns photos, reporter identity or
+    contact details. The reporter's words and the model's reading are returned in separate
+    fields. Sample only.
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}
+security:
+  - entraOAuth:
+      - ${{SAFETY_API_SCOPE}}
+paths:
+  /events:
+    get:
+      operationId: listSafetyEvents
+      summary: List safety events the signed-in user may see
+      description: >-
+        Events at the user's sites, oldest first, at most 50. Filter by site and by occurredOn.
+        Events outside the user's sites are not returned and not counted.
+      parameters:
+        - name: site
+          in: query
+          required: false
+          description: Site name or site id, for example "Eastside depot" or SITE-EAS.
+          schema:
+            type: string
+            maxLength: 80
+        - name: from
+          in: query
+          required: false
+          description: Start of the period (inclusive), ISO 8601 date or date and time.
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          required: false
+          description: End of the period (exclusive), ISO 8601 date or date and time.
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  events:
+                    type: array
+                    maxItems: 50
+                    items:
+                      $ref: '#/components/schemas/SafetyEvent'
+                  truncated:
+                    type: boolean
+        '401':
+          description: Not signed in
+  /events/{eventId}:
+    get:
+      operationId: getSafetyEvent
+      summary: Get one safety event
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^EVT-\d{4}-\d{4}$'
+      responses:
+        '200':
+          description: The event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SafetyEvent'
+        '404':
+          description: No such event, or not one the signed-in user may see
+  /procedures/{procedureId}:
+    get:
+      operationId: getProcedure
+      summary: Get one safe work procedure
+      parameters:
+        - name: procedureId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^SWP-[A-Z]+-\d{2}$'
+      responses:
+        '200':
+          description: The procedure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Procedure'
+        '404':
+          description: No such procedure
+components:
+  securitySchemes:
+    entraOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{SAFETY_API_SCOPE}}: Read safety events for your sites
+  schemas:
+    LabelledText:
+      type: object
+      properties:
+        label:
+          type: string
+        text:
+          type: string
+    SafetyEvent:
+      type: object
+      properties:
+        eventId:
+          type: string
+        site:
+          type: string
+        occurredOn:
+          type: string
+          format: date-time
+        eventType:
+          type: string
+          enum: [injury, near miss, hazard, property damage, unknown]
+        reportedVia:
+          type: string
+          enum: [mobile-app, kiosk, power-pages, teams, m365-copilot]
+        branch:
+          type: string
+          enum: [escalate, permit-first, confirm-controls, proceed-standard]
+        status:
+          type: string
+        hazardTypes:
+          type: array
+          items:
+            type: string
+        procedures:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+        reporterAccount:
+          $ref: '#/components/schemas/LabelledText'
+        modelReading:
+          allOf:
+            - $ref: '#/components/schemas/LabelledText'
+          nullable: true
+        duplicateOf:
+          type: string
+          nullable: true
+          description: Set only when a person on the safety team has linked this event to another.
+        eventUrl:
+          type: string
+          format: uri
+    Procedure:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        hazardTypes:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+        requiresPermit:
+          type: boolean
+        requiresIsolation:
+          type: boolean
+        requiresSecondPerson:
+          type: boolean

@@ -1,0 +1,46 @@
+{
+  "name": "Contractor report through Power Pages with a phone number in the free text",
+  "kind": "report",
+  "channel": "power-pages",
+  "eventId": "EVT-2026-0415",
+  "now": "2026-12-15T16:52:00+11:00",
+  "submission": {
+    "qrSiteId": "SITE-HAR",
+    "captchaVerified": true,
+    "reporterType": "contractor",
+    "organisation": "Fabrikam",
+    "contactPreference": "phone",
+    "contact": "0491 570 156",
+    "eventType": "hazard",
+    "occurredOn": "2026-12-15T16:30:00+11:00",
+    "location": "Rear loading ramp",
+    "title": "Loose handrail on loading ramp, ring 0491 570 156",
+    "description": "handrail on the rear loading ramp moves when you lean on it, nearly went over the side with my tool bag. I'm the Fabrikam electrician, ring me on 0491 570 156 if you need more",
+    "photoCount": 1,
+    "dateOfBirth": "1990-01-01",
+    "homeAddress": "1 Example Street"
+  },
+  "modelReading": {
+    "hazards": [
+      { "description": "Handrail on the loading ramp appears detached at the lower bracket", "type": "fall from height",
+        "relevanceToTask": "People carrying loads use the ramp and lean on the rail", "confidence": 0.74, "severity": "medium" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Whether the upper bracket is secure"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [],
+    "unmatchedHazards": ["Handrail on the loading ramp appears detached at the lower bracket"]
+  },
+  "expected": {
+    "status": "recorded",
+    "branch": "escalate",
+    "droppedFields": ["dateOfBirth", "homeAddress"],
+    "descriptionVerbatim": true,
+    "restrictedContact": true,
+    "alertStatus": "ready",
+    "alertTo": ["harbourstreet.manager@contoso.com"],
+    "cardExcludes": ["0491", "570 156", "Fabrikam electrician", "lean on it"]
+  }
+}

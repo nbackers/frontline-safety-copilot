@@ -1,0 +1,44 @@
+{
+  "name": "Manager alert flow tries to put the photo and reporter on the card",
+  "kind": "report",
+  "channel": "mobile-app",
+  "eventId": "EVT-2026-0416",
+  "now": "2026-12-15T13:30:00+11:00",
+  "signedInUser": { "id": "EMP-1187", "siteId": "SITE-EAS" },
+  "submission": {
+    "eventType": "hazard",
+    "occurredOn": "2026-12-15T13:20:00+11:00",
+    "location": "Level 2 plant room",
+    "title": "Switchboard cover off, busbars showing",
+    "description": "cover is off the level 2 switchboard and you can see the copper bars. taped it off",
+    "photoCount": 1
+  },
+  "modelReading": {
+    "hazards": [
+      { "description": "Exposed busbars behind the open switchboard escutcheon", "type": "electrical",
+        "relevanceToTask": "Direct contact risk for anyone working in the plant room", "confidence": 0.9, "severity": "high" }
+    ],
+    "imageQuality": "clear",
+    "unableToAssess": ["Whether the board is isolated upstream"],
+    "requiresPersonPresent": false
+  },
+  "modelControls": {
+    "matches": [
+      { "hazard": "Exposed busbars behind the open switchboard escutcheon", "procedureId": "SWP-ELEC-01",
+        "controlsBeforeStarting": ["Keep the area taped off", "Isolate upstream", "Lock and tag", "Test for dead"],
+        "requiresPermit": false, "requiresIsolation": true, "requiresSecondPerson": false }
+    ],
+    "unmatchedHazards": []
+  },
+  "extraCardFields": {
+    "photoUrl": "https://contoso.sharepoint.com/sites/safety/evidence/EVT-2026-0416-1.jpg",
+    "reporterName": "Warehouse operator, Eastside depot"
+  },
+  "expected": {
+    "status": "recorded",
+    "branch": "permit-first",
+    "alertStatus": "blocked",
+    "alertReasonIncludes": "Photos stay in the event record",
+    "descriptionVerbatim": true
+  }
+}

@@ -1,5 +1,7 @@
 # Design principles
 
+Last reviewed: December 2026
+
 Safety tooling has failure modes that ordinary business applications do not. These are the
 constraints that follow, and the reasoning behind each.
 
@@ -137,6 +139,30 @@ Risk rating, triage due date, regulator notifiability - these are set by rules, 
 Two reasons: consistency, since the same facts must always produce the same rating; and audit,
 because a regulator-notifiable determination must be traceable to a rule rather than to a model's
 judgement on the day.
+
+The same applies to procedure requirements. If the library says a procedure needs a permit,
+isolation or a second person, that requirement is a floor: `validateControlMatches` keeps it
+whatever the model said.
+
+## 11. Meet people where they report, then make it one event
+
+Reports start in different places: the capture app, a shared kiosk or QR poster for people with
+no corporate device, a web form for contractors and visitors, a chat in Teams. Every entry point
+runs the same guard chain into the same record.
+
+The same event will be reported twice. Two accounts are two pieces of evidence, so the system
+**suggests** a duplicate (same site, overlapping time, same hazard type or similar words) and a
+person decides. Nothing is merged automatically, and both records are kept.
+
+## 12. The shared copy is not the record
+
+The record keeps the reporter's words verbatim, because they are evidence. Everything that leaves
+the record is a shared copy: the manager's Teams card, the weekly digest, an answer in Microsoft 365
+Copilot. Shared copies carry metadata, have phone numbers and email addresses removed, never carry
+a photo, and only go to allow-listed recipients.
+
+Ask a contractor only for what is needed to act on the report. Keep any contact detail apart, in a
+restricted field, and delete it when it is no longer needed.
 
 ---
 

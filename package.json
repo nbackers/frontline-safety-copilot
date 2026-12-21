@@ -1,14 +1,15 @@
 {
   "name": "frontline-safety-copilot",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Reference prompts and deterministic safety guards for photo-based hazard identification and job safety analysis.",
+  "description": "End-to-end reference for AI-assisted safety reporting in the flow of work: deterministic guards, entry points, manager alerts, a Copilot agent, custom agents and a demo. Synthetic data only.",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "demo:data": "node scripts/build-demo-data.mjs"
   }
 }

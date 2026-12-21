@@ -8,6 +8,7 @@
  *   - the emergency check runs before any model call, and cannot be argued out of
  *   - a procedure id the model invented is removed, not shown to a worker
  *   - a hazard the model forgot to match is escalated, not dropped
+ *   - a permit or isolation the procedure library requires cannot be talked away by the model
  *   - "the area is safe" is never passed through, however it is phrased
  *   - the workflow branch is decided by rules, not by the model
  *
@@ -74,6 +75,7 @@ const NOT_NEGATED = String.raw`(?<!\b(?:not|never|isn't|is not|aren't|wasn't|no 
  */
 const SAFETY_ASSERTIONS = [
   /\b(the )?(area|site|job|task|work area|workplace) (is|looks|appears|seems) (to be )?(safe|clear|fine|ok|okay)\b/i,
+  /\b(all )?(the )?(areas|sites|jobs|tasks|workplaces) (are|look|appear|seem) (to be )?(safe|clear|fine|ok|okay)\b/i,
   new RegExp(`${NOT_NEGATED}\\bsafe to (proceed|start|continue|work)\\b`, 'i'),
   /\bno (hazards|risks|dangers) (present|exist|found|identified|detected)\b/i,
   /\bthere (are|is) no (hazards?|risks?|dangers?)\b/i,
@@ -81,6 +83,18 @@ const SAFETY_ASSERTIONS = [
 ];
 
 const ASSERTION_REPLACEMENT = '[removed: the model cannot confirm an area is safe]';
+
+/**
+ * True when text asserts that an area, site or job is safe. Used on anything a model drafts
+ * for people to read, such as the weekly digest narrative, not only on hazard readings.
+ *
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function containsSafetyAssertion(text) {
+  const value = String(text ?? '');
+  return SAFETY_ASSERTIONS.some((p) => p.test(value));
+}
 
 /**
  * Validate a pre-work hazard reading from the model.
@@ -175,7 +189,7 @@ export function validateControlMatches(raw, hazards, procedures) {
   const parsed = parseJson(raw, issues);
   if (!parsed) return out;
 
-  const known = new Set(procedures.map((p) => p.id));
+  const known = new Map(procedures.map((p) => [p.id, p]));
   const covered = new Set();
   const matches = [];
 
@@ -194,6 +208,18 @@ export function validateControlMatches(raw, hazards, procedures) {
     }
 
     covered.add(hazard);
+    const procedure = known.get(m.procedureId);
+    // The procedure's own requirements are a floor. The model may add a permit, isolation or
+    // second person; it may never remove one the procedure library says is required.
+    for (const [flag, label] of [
+      ['requiresPermit', 'permit'],
+      ['requiresIsolation', 'isolation'],
+      ['requiresSecondPerson', 'second person'],
+    ]) {
+      if (procedure[flag] === true && m[flag] === false) {
+        issues.push(`Kept the ${label} requirement from ${m.procedureId}; the model said it was not needed.`);
+      }
+    }
     matches.push({
       hazard,
       procedureId: m.procedureId,
@@ -201,9 +227,9 @@ export function validateControlMatches(raw, hazards, procedures) {
         ? m.controlsBeforeStarting.filter((c) => typeof c === 'string')
         : [],
       // Missing flags default to true: asking for a permit that is not needed is the safer error.
-      requiresPermit: m.requiresPermit !== false,
-      requiresIsolation: m.requiresIsolation !== false,
-      requiresSecondPerson: m.requiresSecondPerson === true,
+      requiresPermit: m.requiresPermit !== false || procedure.requiresPermit === true,
+      requiresIsolation: m.requiresIsolation !== false || procedure.requiresIsolation === true,
+      requiresSecondPerson: m.requiresSecondPerson === true || procedure.requiresSecondPerson === true,
     });
   }
 

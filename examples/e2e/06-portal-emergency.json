@@ -1,0 +1,24 @@
+{
+  "name": "Emergency typed into the public portal, before the CAPTCHA is solved",
+  "kind": "report",
+  "channel": "power-pages",
+  "eventId": "EMG-2026-0007",
+  "now": "2026-12-16T10:14:00+11:00",
+  "submission": {
+    "qrSiteId": "SITE-HAR",
+    "captchaVerified": false,
+    "reporterType": "visitor",
+    "eventType": "injury",
+    "description": "a contractor fell from a ladder at the loading dock and he is unconscious"
+  },
+  "modelReading": { "hazards": [], "imageQuality": "clear" },
+  "expected": {
+    "status": "stopped",
+    "branch": "stop",
+    "modelCalled": false,
+    "record": null,
+    "alertStatus": "ready",
+    "alertTo": ["harbourstreet.manager@contoso.com"],
+    "cardExcludes": ["ladder", "unconscious", "contractor fell"]
+  }
+}

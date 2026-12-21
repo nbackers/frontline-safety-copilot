@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hazards", "imageQuality", "unableToAssess", "requiresPersonPresent"],
+  "properties": {
+    "hazards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "type", "relevanceToTask", "confidence", "severity"],
+        "properties": {
+          "description": { "type": "string", "description": "Specific and visible. 'Unguarded floor opening near the east stair', not 'trip hazard'." },
+          "type": {
+            "type": "string",
+            "enum": ["electrical", "fall from height", "falling object", "mobile plant", "vehicle", "slip or trip", "manual handling", "biological", "occupational violence", "hazardous substance"]
+          },
+          "relevanceToTask": { "type": "string" },
+          "confidence": { "type": "number", "description": "0 to 1. Lower it when the image is dark, blurred or partial." },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] }
+        }
+      }
+    },
+    "imageQuality": { "type": "string", "enum": ["clear", "partial", "poor"] },
+    "unableToAssess": { "type": "array", "items": { "type": "string" }, "description": "What the image does not show that matters." },
+    "requiresPersonPresent": { "type": "boolean" }
+  }
+}

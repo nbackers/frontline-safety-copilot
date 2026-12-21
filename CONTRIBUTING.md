@@ -20,6 +20,8 @@ Any pull request that weakens those constraints will be declined.
 
 - **Accuracy results** against a real hazard taxonomy or procedure library. None of the vision
   behaviour in this repo has been measured.
+- **Verification results** from building the agents, app, portal or flows in a test tenant. None of
+  them have been run live.
 - **Additional hazard categories** and the prompt wording that identifies them reliably.
 - **Failure cases.** A photo the prompts read wrongly is more useful than one they read correctly.
 - **Regulatory perspective.** If the framing conflicts with a jurisdiction's obligations, say so.
@@ -35,6 +37,21 @@ Any pull request that weakens those constraints will be declined.
 4. Never commit real incident data, photographs, site names or personal information. Use synthetic
    examples.
 5. If you add a claim about accuracy, say how it was measured.
+6. Anything that emails or posts to Teams goes through `checkRecipients` in `src/outbound.js`. Do not
+   widen the default allow-list (`@contoso.com`) in sample code, and do not add a send path that
+   skips it.
+7. The manager alert card carries metadata only. Do not add a photo, the reporter, their contact
+   details or their own words to `MANAGER_CARD_FIELDS` or the card template.
+8. Duplicates are suggested, never merged. `recordMergeDecision` needs a named person and keeps both
+   records. A change that merges automatically will be declined.
+9. Shared copies (card, digest, Safety Assistant API) use the redacted text. The record keeps the
+   reporter's words verbatim. Keep both halves of that rule.
+10. If you change anything in `examples/`, `src/` or `scripts/build-demo-data.mjs`, run
+    `npm run demo:data` and commit the regenerated `demo/data.js`. The tests fail if it is stale.
+    If a view changes, regenerate the screenshots with `scripts/screenshots.ps1` (Windows, Edge).
+11. Use fictional organisations only (Contoso, Fabrikam, Litware and the other Microsoft fictitious
+    names), role titles for people, `@contoso.com` addresses, and placeholders such as `${{NAME}}`
+    for anything tenant-specific. No secrets, ids or real URLs.
 
 ## A note on scope
 

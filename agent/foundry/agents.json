@@ -1,0 +1,32 @@
+{
+  "_note": "Foundry prompt agent definitions for agent/foundry/provision.py. Values ending in _env name an environment variable. Verify tool and model availability in your own Foundry project.",
+  "model_env": "FOUNDRY_MODEL_DEPLOYMENT",
+  "rai_policy_env": "FOUNDRY_RAI_POLICY",
+  "agents": {
+    "hazard-vision-analyst": {
+      "description": "Reads one photo and the reporter's fenced words into a strict hazard reading. Never confirms absence. Never says an area is safe.",
+      "instructions": "hazard-vision-analyst.md",
+      "schema": "hazard-reading",
+      "tools": [],
+      "temperature": 0,
+      "wrappedBy": ["detectEmergency (before the call)", "validateHazardReading", "decideWorkflowBranch"]
+    },
+    "procedure-matcher": {
+      "description": "Matches validated hazards to Contoso safe work procedures found through Azure AI Search. Cannot invent a procedure or lower a permit, isolation or second-person requirement.",
+      "instructions": "procedure-matcher.md",
+      "schema": "control-matches",
+      "tools": ["procedure_search"],
+      "temperature": 0,
+      "wrappedBy": ["validateControlMatches (procedure library is the floor)", "decideWorkflowBranch"]
+    }
+  },
+  "tools": {
+    "procedure_search": {
+      "type": "azure_ai_search",
+      "project_connection_env": "SEARCH_CONNECTION_ID",
+      "index_name": "contoso-safe-work-procedures",
+      "query_type": "semantic",
+      "top_k": 5
+    }
+  }
+}

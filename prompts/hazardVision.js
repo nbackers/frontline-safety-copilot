@@ -20,7 +20,7 @@
  * area is safe will happily answer yes, and a confident all-clear from one camera angle
  * is the most dangerous output this system could produce.
  */
-const VISION_SAFEGUARDS = `
+export const VISION_SAFEGUARDS = `
 You are reading a still image. It shows one angle at one moment.
 
 You may identify what is visibly present. You must not conclude that anything is absent.

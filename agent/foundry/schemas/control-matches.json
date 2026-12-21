@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["matches", "unmatchedHazards", "highestConsequence", "singleMostImportantControl"],
+  "properties": {
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hazard", "procedureId", "controlsBeforeStarting", "requiresPermit", "requiresIsolation", "requiresSecondPerson"],
+        "properties": {
+          "hazard": { "type": "string", "description": "Copied exactly from the hazard list." },
+          "procedureId": { "type": "string", "description": "An id returned by procedure_search. Never invented." },
+          "controlsBeforeStarting": { "type": "array", "items": { "type": "string" } },
+          "requiresPermit": { "type": "boolean" },
+          "requiresIsolation": { "type": "boolean" },
+          "requiresSecondPerson": { "type": "boolean" }
+        }
+      }
+    },
+    "unmatchedHazards": { "type": "array", "items": { "type": "string" } },
+    "highestConsequence": { "type": "string" },
+    "singleMostImportantControl": { "type": "string" }
+  }
+}
